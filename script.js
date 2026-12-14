@@ -27,3 +27,14 @@ const isOpen = hours[now.getDay()].some(([from, to]) => h >= from && h < to);
 const status = document.getElementById('open-status');
 status.textContent = isOpen ? '● Most nyitva' : '● Jelenleg zárva';
 status.classList.add(isOpen ? 'open' : 'closed');
+
+// Üzenetküldő űrlap – DEMO: nem küld valódi e-mailt, csak visszajelzést mutat
+const form = document.getElementById('contact-form');
+const formStatus = document.getElementById('form-status');
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  form.reset();
+  formStatus.textContent = 'Köszönjük! Üzenetét megkaptuk.';
+  formStatus.className = 'form-status ok';
+});

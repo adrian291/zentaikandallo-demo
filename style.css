@@ -172,6 +172,33 @@ p { margin: 0 0 1em; }
 .map { border-radius: var(--radius); overflow: hidden; min-height: 320px; border: 1px solid var(--line); }
 .map iframe { width: 100%; height: 100%; min-height: 320px; border: 0; display: block; }
 
+/* ===== Űrlap ===== */
+.form-card {
+  margin-top: 1.5rem; background: #fff; border: 1px solid var(--line);
+  border-radius: var(--radius); padding: clamp(1.5rem, 4vw, 2.5rem);
+  display: grid; grid-template-columns: 1fr 2fr; gap: 2rem;
+}
+.form-intro p { color: var(--ink-soft); }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.2rem; }
+.form-grid label { display: flex; flex-direction: column; gap: .35rem; font-size: .9rem; font-weight: 500; }
+.form-grid .full { grid-column: 1 / -1; }
+.form-grid input, .form-grid select, .form-grid textarea {
+  font: inherit; font-weight: 400; color: var(--ink);
+  padding: .75rem .9rem; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--cream); transition: border-color .2s, box-shadow .2s;
+}
+.form-grid textarea { resize: vertical; }
+.form-grid :is(input, select, textarea):focus {
+  outline: none; border-color: var(--ember); box-shadow: 0 0 0 3px rgba(196,80,28,.15);
+}
+.form-actions { grid-column: 2; display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; }
+.form-actions .btn { cursor: pointer; font: inherit; font-weight: 600; }
+.form-actions .btn:disabled { opacity: .6; cursor: wait; }
+.form-status { margin: 0; font-weight: 500; }
+.form-status.ok { color: #2e7d4f; }
+.form-status.err { color: var(--ember-dark); }
+.hidden { display: none; }
+
 /* ===== Lábléc ===== */
 .site-footer { background: var(--dark); color: rgba(255,255,255,.6); padding: 2rem 0; font-size: .9rem; }
 .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
@@ -199,7 +226,8 @@ p { margin: 0 0 1em; }
   .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
   .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-  .split, .contact-grid { grid-template-columns: 1fr; }
+  .split, .contact-grid, .form-card, .form-grid { grid-template-columns: 1fr; }
+  .form-actions { grid-column: auto; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .stats-grid div:nth-child(3) { border-left: 0; }
   .stats-grid div:nth-child(n+3) { border-top: 1px solid var(--line); }

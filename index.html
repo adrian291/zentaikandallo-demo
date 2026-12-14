@@ -186,6 +186,41 @@
               src="https://maps.google.com/maps?q=Sopron%2C%20Bart%C3%B3k%20B%C3%A9la%20u.%2039&z=15&output=embed"></iframe>
           </div>
         </div>
+
+        <!-- Üzenetküldő űrlap (demo – még nincs bekötve) -->
+        <form class="form-card" id="contact-form">
+          <div class="form-intro">
+            <h3>Írjon nekünk</h3>
+            <p>Kérjen ajánlatot vagy látványtervet – hamarosan felvesszük Önnel a kapcsolatot.</p>
+          </div>
+
+          <div class="form-grid">
+            <label>Név *
+              <input type="text" name="name" required autocomplete="name">
+            </label>
+            <label>E-mail *
+              <input type="email" name="email" required autocomplete="email">
+            </label>
+            <label>Telefon
+              <input type="tel" name="phone" autocomplete="tel">
+            </label>
+            <label>Téma
+              <select name="topic">
+                <option>Kandalló ajánlatkérés</option>
+                <option>Látványterv</option>
+                <option>Kiegészítők</option>
+                <option>Egyéb</option>
+              </select>
+            </label>
+            <label class="full">Üzenet *
+              <textarea name="message" rows="5" required></textarea>
+            </label>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn">Üzenet küldése</button>
+            <p class="form-status" id="form-status" role="status"></p>
+          </div>
+        </form>
       </div>
     </section>
   </main>
